@@ -1,0 +1,52 @@
+# SYSTEM LAYER — auto-updatable defaults. Do NOT put personal data here.
+# Ported from career-ops Data Contract: user vs system split.
+#
+# User customization belongs in config/users/{user}.yaml — updates to this
+# file will overwrite anything you put here.
+
+rubric:
+  # Weights for the A-G rubric (must sum to 100)
+  weights:
+    B_cv_match: 45           # Strongest signal: do skills/experience match
+    A_role_summary: 10       # Shape of the role
+    C_level_strategy: 10     # Is seniority a fit
+    D_comp_demand: 10        # Compensation fit
+    E_personalization: 10    # ATS/keyword coverage
+    F_interview_plan: 5      # Story coverage
+    G_legitimacy: 10         # Is the posting even real
+
+  thresholds:
+    strong_match: 80
+    good_match: 65
+    weak_match: 50
+    skip_below: 50
+
+  # Legitimacy gate — skip Sonnet doc generation for suspicious postings
+  legitimacy_gate:
+    enabled: true
+    skip_on_suspicious: true
+    require_tier_for_auto_apply: high_confidence
+
+# Canonical application states (see src/utils/states.py)
+states:
+  canonical:
+    - Evaluated
+    - Applied
+    - Responded
+    - Interview
+    - Offer
+    - Rejected
+    - Discarded
+    - SKIP
+
+# Ethical defaults ported from career-ops
+ethics:
+  default_mode: draft_only           # draft_only | approve_first | auto
+  min_score_to_apply: 65             # corresponds to 3.25/5
+  recommend_against_below: 60
+  never_submit_without_review: true
+
+reporting:
+  reports_dir: data/reports
+  emit_markdown: true
+  retain_days: 365
